@@ -1,4 +1,13 @@
-from typing import Dict, List, Literal, NamedTuple, Optional, TypedDict
+from typing import (
+    Any,
+    Dict,
+    List,
+    Literal,
+    NamedTuple,
+    NotRequired,
+    Optional,
+    TypedDict,
+)
 
 from backend.common.consts.alliance_color import AllianceColor
 from backend.common.models.keys import MatchKey, TeamKey
@@ -13,11 +22,18 @@ TQualPlayoff = Literal["qual", "playoff"]
 TStatMeanVar = Dict[str, TComputedMatchInfo]
 
 
+class ScoreGMM(TypedDict):
+    weights: List[float]
+    means: List[float]
+    stds: List[float]
+
+
 class MatchPrediction(TypedDict):
-    blue: Dict
-    red: Dict
+    blue: Dict[str, Any]
+    red: Dict[str, Any]
     winning_alliance: AllianceColor
     prob: float
+    tie_prob: NotRequired[float]
 
 
 class MatchPredictionStatsLevel(TypedDict):
@@ -25,7 +41,7 @@ class MatchPredictionStatsLevel(TypedDict):
     wl_accuracy_75: Optional[float]
     err_mean: Optional[float]
     err_var: Optional[float]
-    brier_scores: Dict[Literal["win_loss"], float]
+    brier_scores: Dict[str, float]
 
 
 class TRankingPredictionStats(TypedDict):
@@ -49,6 +65,7 @@ TRankingPredictions = List
 
 
 class EventPredictions(TypedDict):
+    model_version: NotRequired[str]
     match_predictions: Optional[TMatchPredictions]
     match_prediction_stats: Optional[TMatchPredictionStats]
     stat_mean_vars: Optional[TEventStatMeanVars]
